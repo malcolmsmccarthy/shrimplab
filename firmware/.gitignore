@@ -1,0 +1,20 @@
+# build artifacts (firmware.bin/.elf embed the WiFi PSK + device private key)
+.pio/
+
+# editor / OS / tooling cruft
+.DS_Store
+.claude/settings.local.json
+
+# Secrets. Ignore EVERY secrets.h at any depth, not just include/.
+# IMPORTANT: `#include "secrets.h"` in src/main.cpp resolves to src/secrets.h
+# first (same directory wins), so src/secrets.h — NOT include/secrets.h — is the
+# file the compiler actually uses. Both carry the live WiFi PSK and the device
+# TLS private key. The previous rule ignored only include/secrets.h (the
+# shadowed copy) and would have committed the real one on the first `git add .`.
+**/secrets.h
+
+# Editor/manual backups in all their forms: .bak, .bak3, .bak.dns, .bak_bootid,
+# .audit-DATE.bak, etc. Use git history instead of copies-with-suffixes.
+*.bak*
+*.orig
+*~

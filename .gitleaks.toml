@@ -1,0 +1,10 @@
+# gitleaks configuration: the default rules, plus one documented exception.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "firmware/src/secrets.h.example is a template: its key block holds placeholder text, not key material"
+condition = "AND"
+paths = ['''^firmware/src/secrets\.h\.example$''']
+regexTarget = "match"
+regexes = ['''\.\.\. this device's PRIVATE key''']
